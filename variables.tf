@@ -22,29 +22,38 @@ Optional:
     - tags
     - tags_all
     - visibility_timeout_seconds
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
     content_based_deduplication       = optional(bool)
-    tags                              = optional(map(string))
-    sqs_managed_sse_enabled           = optional(bool)
-    region                            = optional(string)
-    redrive_policy                    = optional(string)
-    redrive_allow_policy              = optional(string)
-    receive_wait_time_seconds         = optional(number)
-    policy                            = optional(string)
-    name_prefix                       = optional(string)
-    name                              = optional(string)
-    message_retention_seconds         = optional(number)
-    max_message_size                  = optional(number)
-    kms_master_key_id                 = optional(string)
-    kms_data_key_reuse_period_seconds = optional(number)
-    fifo_throughput_limit             = optional(string)
-    fifo_queue                        = optional(bool)
-    delay_seconds                     = optional(number)
     deduplication_scope               = optional(string)
+    delay_seconds                     = optional(number)
+    fifo_queue                        = optional(bool)
+    fifo_throughput_limit             = optional(string)
+    kms_data_key_reuse_period_seconds = optional(number)
+    kms_master_key_id                 = optional(string)
+    max_message_size                  = optional(number)
+    message_retention_seconds         = optional(number)
+    name                              = optional(string)
+    name_prefix                       = optional(string)
+    policy                            = optional(string)
+    receive_wait_time_seconds         = optional(number)
+    redrive_allow_policy              = optional(string)
+    redrive_policy                    = optional(string)
+    region                            = optional(string)
+    sqs_managed_sse_enabled           = optional(bool)
+    tags                              = optional(map(string))
     tags_all                          = optional(map(string))
     visibility_timeout_seconds        = optional(number)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
